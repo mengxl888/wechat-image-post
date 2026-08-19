@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+
+# Project working state produced by this Skill (never publishable, may contain
+# prompts, task state, spend logs, or generated candidates awaiting review)
+_work/
+qianflow-output/
+.qianflow-private/
+*.qianflow-task.json
+*.qianflow-result.json
+spend-log.json
+
+# Local scratch / OS files
+.DS_Store
+Thumbs.db
+*.tmp

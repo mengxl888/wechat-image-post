@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "project_title": "完整公众号标题",
+  "verification_date": "YYYY-MM-DD",
+  "style": {
+    "name": "topic-specific-editorial",
+    "background": "#F4E5C7",
+    "paper": "#FFF8E9",
+    "ink": "#111111",
+    "accent": "#FF4B2B",
+    "accent2": "#1747FF",
+    "highlight": "#FFD83D",
+    "texture": "subtle-paper",
+    "recurring_motif": "replace with a topic-specific motif",
+    "avoid": [
+      "generic AI robot",
+      "unrequested purple gradient",
+      "generated Chinese text"
+    ]
+  },
+  "cover": {
+    "output": "00-cover-1800x766.png",
+    "width": 1800,
+    "height": 766,
+    "eyebrow": "WECHAT IMAGE POST",
+    "title": "主钩子",
+    "subtitle": "正文能够兑现的具体承诺",
+    "hook": "短补充句",
+    "badges": [
+      "步骤一",
+      "步骤二",
+      "步骤三"
+    ],
+    "asset_ids": [],
+    "asset_layer": {
+      "asset_id": "",
+      "placement": "none",
+      "fit": "cover",
+      "anchor": "center",
+      "opacity": 0.28,
+      "overlay": "#F4E5C7",
+      "overlay_opacity": 0.24
+    },
+    "claim_ids": [],
+    "visual": "Describe the wide-cover composition and crop-safe focal area."
+  },
+  "pages": [
+    {
+      "number": 1,
+      "output": "01-cover-card.png",
+      "width": 1080,
+      "height": 1440,
+      "section": "COVER STORY",
+      "eyebrow": "01 / 开场",
+      "title": "正文卡主标题",
+      "subtitle": "一条清楚的支持句",
+      "layout": "cards",
+      "blocks": [
+        {
+          "label": "01",
+          "title": "模块标题",
+          "body": "模块说明"
+        },
+        {
+          "label": "02",
+          "title": "模块标题",
+          "body": "模块说明"
+        }
+      ],
+      "callout": {
+        "label": "COPY / 可直接照抄",
+        "body": "这里放简短、可操作的指令；完整版本放到 copyable-prompts.md。"
+      },
+      "asset_ids": [],
+      "asset_layer": {
+        "asset_id": "",
+        "placement": "none",
+        "fit": "cover",
+        "anchor": "center",
+        "opacity": 0.18,
+        "overlay": "#F4E5C7",
+        "overlay_opacity": 0.55
+      },
+      "claim_ids": [],
+      "visual": "Describe the unique composition for this page."
+    },
+    {
+      "number": 2,
+      "output": "02-quote.png",
+      "width": 1080,
+      "height": 1440,
+      "layout": "quote",
+      "quote": {
+        "text": "主标题式的金句正文，可能较长，需要自动换行和自适应字号",
+        "attribution": "可选的署名或来源，可留空",
+        "accent_word": "可选：金句中需要强调的一两个词，命中后按 accent 颜色渲染"
+      },
+      "asset_ids": [],
+      "asset_layer": {
+        "asset_id": "",
+        "placement": "none",
+        "fit": "cover",
+        "anchor": "center",
+        "opacity": 0.3,
+        "overlay": "#111111",
+        "overlay_opacity": 0.35
+      },
+      "claim_ids": [],
+      "visual": "Full-bleed atmospheric background with generous negative space for large centered type; no header or footer chrome."
+    }
+  ]
+}

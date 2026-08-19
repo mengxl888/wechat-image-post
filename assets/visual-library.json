@@ -1,0 +1,976 @@
+{
+  "schema_version": "1.1.0",
+  "goals": [
+    {
+      "id": "g-click",
+      "name_zh": "提高封面点击",
+      "description": "在小尺寸预览中快速识别人群、冲突或收益，同时保留真实的信息缺口。"
+    },
+    {
+      "id": "g-teach",
+      "name_zh": "清晰教学",
+      "description": "把一个动作、步骤或检查点变成两秒内可理解的视觉单元。"
+    },
+    {
+      "id": "g-explain",
+      "name_zh": "解释抽象概念",
+      "description": "用空间、结构、材质或隐喻帮助读者理解关系和机制。"
+    },
+    {
+      "id": "g-prove",
+      "name_zh": "承载真实证据",
+      "description": "为真实截图、实拍、来源和结构化数据提供清楚的确定性展示舞台。"
+    },
+    {
+      "id": "g-compare",
+      "name_zh": "形成有效比较",
+      "description": "让两个或多个状态、方案或尺度在相同视觉基准下可比较。"
+    },
+    {
+      "id": "g-save",
+      "name_zh": "促进收藏复用",
+      "description": "把清单、工具包、流程和避坑项组织成容易截图与复查的卡片。"
+    },
+    {
+      "id": "g-emote",
+      "name_zh": "建立情绪共鸣",
+      "description": "通过人物、环境、光线或克制隐喻形成叙事张力。"
+    },
+    {
+      "id": "g-trust",
+      "name_zh": "建立可信感",
+      "description": "优先真实语境、克制视觉和可核查材料，避免伪证据。"
+    },
+    {
+      "id": "g-sell",
+      "name_zh": "呈现产品价值",
+      "description": "突出产品形态、材质、使用语境或功能层次，但不伪造规格和效果。"
+    },
+    {
+      "id": "g-distinctive",
+      "name_zh": "形成主题记忆",
+      "description": "让隐藏文案后的视觉仍然属于当前主题，而不是通用模板。"
+    }
+  ],
+  "styles": [
+    {
+      "id": "vs-editorial-cutout",
+      "name_zh": "编辑拼贴",
+      "family": "graphic",
+      "visual_grammar": {
+        "composition": "二维裁切物、撕纸边和偏轴网格，主体与色块形成明显层级。",
+        "palette": "三至四色，纸白或暖灰为底，单一高饱和强调色。",
+        "material": "哑光纸、旧印刷颗粒、胶带与抽象笔触。",
+        "lighting": "平面光为主，可保留轻微纸层投影。",
+        "rendering": "现代杂志社论拼贴，边缘清楚，避免堆满素材。"
+      },
+      "best_for_domains": ["dm-content-ops", "dm-books-culture", "dm-business-startup", "dm-design-photography"],
+      "best_for_goals": ["g-click", "g-compare", "g-distinctive"],
+      "not_for": ["医疗或法律证明", "真实产品细节", "需要照片级连续空间的场景"],
+      "prompt_fragment": "layered 2D editorial collage of {subject}, cropped image fragments, torn matte paper edges, offset color blocks, abstract marker strokes, asymmetrical composition"
+    },
+    {
+      "id": "vs-observational-documentary",
+      "name_zh": "纪实观察",
+      "family": "photographic",
+      "visual_grammar": {
+        "composition": "35mm 或 50mm 平视视角，人物或动作处于真实环境，保留自然的不完美。",
+        "palette": "中性或场景原生色，克制饱和度。",
+        "material": "真实空间、日常衣物、工作或生活痕迹。",
+        "lighting": "窗光、阴天光或现场环境光。",
+        "rendering": "可信、克制、非摆拍感；不得冒充真实事件证据。"
+      },
+      "best_for_domains": ["dm-personal-profile", "dm-travel-geography", "dm-career-work", "dm-history-humanities"],
+      "best_for_goals": ["g-trust", "g-emote", "g-click"],
+      "not_for": ["抽象系统流程", "需核验身份的真实人物", "未经同意的未成年人肖像"],
+      "prompt_fragment": "observational documentary scene of {subject}, eye-level camera, natural ambient light, authentic environment, restrained color grade, candid but respectful composition"
+    },
+    {
+      "id": "vs-sunlit-humanist",
+      "name_zh": "日光人文",
+      "family": "photographic",
+      "visual_grammar": {
+        "composition": "自然动作、明亮空间和宽松留白，主体位置适合后续叠字。",
+        "palette": "米白、浅木、亚麻、柔和绿或低饱和暖色。",
+        "material": "织物、木材、陶器和日常生活物件。",
+        "lighting": "柔和窗光与轻微反射光。",
+        "rendering": "亲近、安静、有人情味，不制造虚假完美生活。"
+      },
+      "best_for_domains": ["dm-parenting-family", "dm-health-wellness", "dm-home-lifestyle", "dm-psychology-emotion"],
+      "best_for_goals": ["g-emote", "g-trust", "g-sell"],
+      "not_for": ["强冲突警示", "网络安全", "严肃财经分析"],
+      "prompt_fragment": "warm human-centered scene of {subject}, soft window daylight, airy interior, linen and pale wood textures, calm natural gesture, gentle warm neutrals"
+    },
+    {
+      "id": "vs-studio-sculptural",
+      "name_zh": "雕塑棚拍",
+      "family": "photographic",
+      "visual_grammar": {
+        "composition": "单一主体或少量物件，轮廓完整，居中或偏轴，大面积无缝背景。",
+        "palette": "单色或双色背景，产品与背景保持清楚分离。",
+        "material": "产品材质、石材、金属、玻璃或干净道具。",
+        "lighting": "精确的硬柔结合棚灯与落地阴影。",
+        "rendering": "高完成度静物摄影，强调形态而不是虚构品牌信息。"
+      },
+      "best_for_domains": ["dm-digital-product", "dm-fashion-beauty", "dm-home-lifestyle", "dm-content-ops"],
+      "best_for_goals": ["g-click", "g-sell", "g-save"],
+      "not_for": ["历史叙事", "真实产品无参考资料的外观复刻", "多人复杂故事"],
+      "prompt_fragment": "sculptural studio still life of {subject}, seamless backdrop, precise hard-soft lighting, crisp grounded shadow, refined two-tone palette, isolated focal object"
+    },
+    {
+      "id": "vs-material-macro",
+      "name_zh": "材质微距",
+      "family": "photographic",
+      "visual_grammar": {
+        "composition": "极近景裁切与单一焦点，纹理占据主要画面。",
+        "palette": "取自主体材料，控制高光和色偏。",
+        "material": "纤维、金属、食材、皮肤、木石或制造表面。",
+        "lighting": "侧向掠光、浅景深、细节高光。",
+        "rendering": "触觉化、感官化、真实细节优先。"
+      },
+      "best_for_domains": ["dm-fashion-beauty", "dm-food-cooking", "dm-digital-product", "dm-science-pop"],
+      "best_for_goals": ["g-sell", "g-explain", "g-distinctive"],
+      "not_for": ["完整流程", "多人场景", "需要大段文字的卡片背景"],
+      "prompt_fragment": "extreme material close-up of {subject}, tactile surface detail, raking side light, shallow depth of field, controlled highlights, sensory realism"
+    },
+    {
+      "id": "vs-architectural-minimal",
+      "name_zh": "建筑极简",
+      "family": "photographic",
+      "visual_grammar": {
+        "composition": "大块平面、严格比例和结构阴影，重要区域保持宽阔留白。",
+        "palette": "象牙白、灰、黑、砂岩色加一个强调色。",
+        "material": "混凝土、石材、磨砂金属和纯色平面。",
+        "lighting": "方向明确的建筑光影。",
+        "rendering": "安静、精确、有秩序，避免泛滥玻璃拟态。"
+      },
+      "best_for_domains": ["dm-business-startup", "dm-career-work", "dm-home-lifestyle", "dm-finance-economy"],
+      "best_for_goals": ["g-click", "g-explain", "g-sell"],
+      "not_for": ["儿童趣味", "喧闹生活记录", "需要强烈手作质感的主题"],
+      "prompt_fragment": "architectural minimal composition of {subject}, strong planes and geometric light, restrained neutral palette with one accent, precise spacing, expansive negative space"
+    },
+    {
+      "id": "vs-technical-blueprint",
+      "name_zh": "技术蓝图",
+      "family": "graphic",
+      "visual_grammar": {
+        "composition": "剖面、路径、模块和无字网格形成工程图秩序。",
+        "palette": "靛蓝底与青白轮廓，可加少量橙色状态点。",
+        "material": "技术线稿、细网格和透明分层。",
+        "lighting": "非写实平面光。",
+        "rendering": "精确而克制；所有箭头、标签和真实逻辑必须后绘。"
+      },
+      "best_for_domains": ["dm-ai-software", "dm-science-pop", "dm-digital-product", "dm-content-ops"],
+      "best_for_goals": ["g-explain", "g-teach", "g-save"],
+      "not_for": ["情感人物故事", "食品与美妆氛围", "由模型臆造真实工程结构"],
+      "prompt_fragment": "textless technical blueprint visualization of {subject}, indigo field, precise cyan contour lines, sectional details, modular paths, unlabeled engineering grid"
+    },
+    {
+      "id": "vs-isometric-modular",
+      "name_zh": "等距模块",
+      "family": "constructed-3d",
+      "visual_grammar": {
+        "composition": "三十度等距空间、功能模块和清楚路径，保持统一尺度。",
+        "palette": "三至五种功能色，明度层级明确。",
+        "material": "简化几何体、磨砂表面和小型场景组件。",
+        "lighting": "统一方向的柔和顶侧光。",
+        "rendering": "系统化微景观，节点名称、流程箭头后绘。"
+      },
+      "best_for_domains": ["dm-ai-software", "dm-content-ops", "dm-career-work", "dm-education-learning"],
+      "best_for_goals": ["g-explain", "g-teach", "g-save"],
+      "not_for": ["私密人物叙事", "真实产品 UI", "临床健康说明"],
+      "prompt_fragment": "clean isometric modular world representing {subject}, axonometric view, discrete functional blocks, consistent soft shadows, clear spatial hierarchy"
+    },
+    {
+      "id": "vs-exploded-engineering",
+      "name_zh": "爆炸结构",
+      "family": "constructed-3d",
+      "visual_grammar": {
+        "composition": "部件沿中轴或层级方向悬浮分离，关系清楚且互不遮挡。",
+        "palette": "中性色主体配一至两种功能强调色。",
+        "material": "真实或概念化部件、剖面和装配层。",
+        "lighting": "精确棚灯与轻柔悬浮阴影。",
+        "rendering": "产品工程可视化；真实结构必须依据参考资料。"
+      },
+      "best_for_domains": ["dm-digital-product", "dm-science-pop", "dm-ai-software"],
+      "best_for_goals": ["g-explain", "g-sell", "g-teach"],
+      "not_for": ["无依据的真实产品拆解", "人物情感", "历史纪实"],
+      "prompt_fragment": "exploded engineering arrangement of {subject}, separated components aligned around a central axis, clean sectional construction, precise studio lighting"
+    },
+    {
+      "id": "vs-clay-miniature",
+      "name_zh": "黏土微缩",
+      "family": "constructed-3d",
+      "visual_grammar": {
+        "composition": "小比例世界、圆润轮廓和单一清楚动作。",
+        "palette": "柔和但有区分度的糖果色或自然色。",
+        "material": "手捏黏土与哑光软质表面。",
+        "lighting": "均匀柔光与短阴影。",
+        "rendering": "亲切、入门友好，不用于淡化重大风险。"
+      },
+      "best_for_domains": ["dm-parenting-family", "dm-education-learning", "dm-content-ops", "dm-career-work"],
+      "best_for_goals": ["g-teach", "g-save", "g-click"],
+      "not_for": ["法律、财经或医疗风险", "奢侈品", "调查报道"],
+      "prompt_fragment": "handcrafted clay miniature scene of {subject}, rounded forms, matte tactile surfaces, friendly small-scale world, soft cheerful palette"
+    },
+    {
+      "id": "vs-paper-diorama",
+      "name_zh": "纸艺剧场",
+      "family": "constructed-3d",
+      "visual_grammar": {
+        "composition": "多层剪纸形成前中后景，像小型舞台一样组织叙事。",
+        "palette": "有限的纸张色组，可沿主题使用自然色或年代色。",
+        "material": "卡纸、切边、折痕和真实纸层投影。",
+        "lighting": "柔和侧上光，层间阴影清楚。",
+        "rendering": "触觉化、叙事化，所有事实与标签后绘。"
+      },
+      "best_for_domains": ["dm-education-learning", "dm-history-humanities", "dm-ecology-nature", "dm-parenting-family"],
+      "best_for_goals": ["g-explain", "g-emote", "g-distinctive"],
+      "not_for": ["真实性证据", "精确数据", "真实产品细节"],
+      "prompt_fragment": "layered paper-cut diorama of {subject}, dimensional cardstock scenery, controlled cast shadows, theatrical depth, handcrafted tactile construction"
+    },
+    {
+      "id": "vs-swiss-geometry",
+      "name_zh": "瑞士几何",
+      "family": "graphic",
+      "visual_grammar": {
+        "composition": "严格模块网格、大型几何体和大面积空区。",
+        "palette": "纸白、黑和有限原色或品牌强调色。",
+        "material": "平面色块、细线和轻微纸纹。",
+        "lighting": "非写实或极轻平面阴影。",
+        "rendering": "理性、直接、高缩略图辨识度；中文由版式层完成。"
+      },
+      "best_for_domains": ["dm-finance-economy", "dm-design-photography", "dm-business-startup", "dm-ai-software"],
+      "best_for_goals": ["g-click", "g-compare", "g-save"],
+      "not_for": ["亲密情绪故事", "传统文化主视觉", "需要真实空间感的现场"],
+      "prompt_fragment": "Swiss-inspired abstract geometry for {subject}, strict modular grid, bold geometric masses, high contrast, limited primary palette, clean open zones"
+    },
+    {
+      "id": "vs-risograph-grain",
+      "name_zh": "孔版颗粒",
+      "family": "graphic",
+      "visual_grammar": {
+        "composition": "扁平插画、局部叠色和大胆裁切，保持单一视觉焦点。",
+        "palette": "两至三种专色，允许轻微套印偏移。",
+        "material": "半调颗粒和未涂布纸张。",
+        "lighting": "非写实平面光。",
+        "rendering": "年轻、手作、出版物气质。"
+      },
+      "best_for_domains": ["dm-books-culture", "dm-education-learning", "dm-content-ops", "dm-ecology-nature"],
+      "best_for_goals": ["g-click", "g-distinctive", "g-emote"],
+      "not_for": ["照片级证据", "高端产品复刻", "医疗真实性"],
+      "prompt_fragment": "risograph-style illustration of {subject}, two or three spot inks, visible halftone grain, slight registration offset, warm uncoated paper texture"
+    },
+    {
+      "id": "vs-contemporary-ink",
+      "name_zh": "当代水墨",
+      "family": "graphic",
+      "visual_grammar": {
+        "composition": "墨色扩散与大片留白，使用一个现代物件或自然轮廓作为焦点。",
+        "palette": "黑、纸白和一个低饱和彩色点睛。",
+        "material": "宣纸、墨晕、干湿笔触。",
+        "lighting": "留白主导的非写实光。",
+        "rendering": "含蓄、安静、现代，不仿制具体艺术家。"
+      },
+      "best_for_domains": ["dm-books-culture", "dm-psychology-emotion", "dm-history-humanities", "dm-ecology-nature"],
+      "best_for_goals": ["g-emote", "g-distinctive", "g-click"],
+      "not_for": ["密集教程", "真实产品工程", "复杂多项比较"],
+      "prompt_fragment": "contemporary ink-wash interpretation of {subject}, expressive black ink diffusion, abundant white space, one restrained color accent, modern quiet composition"
+    },
+    {
+      "id": "vs-relief-print",
+      "name_zh": "木刻叙事",
+      "family": "graphic",
+      "visual_grammar": {
+        "composition": "粗犷刻痕形成强方向性和戏剧化主体。",
+        "palette": "黑、骨白和一个暗红或土黄强调色。",
+        "material": "木刻刀痕、粗纸和高反差墨块。",
+        "lighting": "由刻线塑造明暗，不依赖写实光。",
+        "rendering": "有力量、带历史感，避免装饰性滥用。"
+      },
+      "best_for_domains": ["dm-history-humanities", "dm-books-culture", "dm-ecology-nature"],
+      "best_for_goals": ["g-emote", "g-click", "g-distinctive"],
+      "not_for": ["美妆", "奢华产品", "柔软亲子", "精密科普"],
+      "prompt_fragment": "bold relief-print illustration of {subject}, carved directional strokes, black and bone palette with one muted red accent, dramatic narrative rhythm"
+    },
+    {
+      "id": "vs-notebook-sketch",
+      "name_zh": "手帐线描",
+      "family": "graphic",
+      "visual_grammar": {
+        "composition": "物体草图以松散但清楚的关系分布在空白网格纸上。",
+        "palette": "石墨灰、墨黑和一至两个荧光标记色。",
+        "material": "铅笔、细墨线、无字网格纸。",
+        "lighting": "平面扫描感或轻微纸张阴影。",
+        "rendering": "思考过程与教程感；禁止生成手写字。"
+      },
+      "best_for_domains": ["dm-education-learning", "dm-content-ops", "dm-career-work", "dm-books-culture"],
+      "best_for_goals": ["g-teach", "g-save", "g-explain"],
+      "not_for": ["高端商业发布", "真实证据", "奢华产品"],
+      "prompt_fragment": "precise notebook-style object sketches of {subject}, pencil and fine ink lines on blank grid paper, loose diagrammatic arrangement, no handwriting"
+    },
+    {
+      "id": "vs-archive-newsprint",
+      "name_zh": "档案报刊",
+      "family": "graphic",
+      "visual_grammar": {
+        "composition": "空白资料页、照片框和物件按时间层次叠放。",
+        "palette": "褪色黑白、米黄、棕和少量档案红。",
+        "material": "旧纸、新闻纸、资料夹和胶片边框。",
+        "lighting": "柔和顶光或扫描感。",
+        "rendering": "复盘与年代感；生成纸页必须完全无字，不能伪装成史料。"
+      },
+      "best_for_domains": ["dm-history-humanities", "dm-personal-profile", "dm-books-culture", "dm-finance-economy"],
+      "best_for_goals": ["g-emote", "g-trust", "g-prove"],
+      "not_for": ["新品主视觉", "清新生活方式", "把生成材料冒充真实档案"],
+      "prompt_fragment": "archival editorial arrangement about {subject}, aged blank paper sheets, monochrome photo frames, file tabs and layered chronology, restrained sepia tones"
+    },
+    {
+      "id": "vs-cinematic-chiaroscuro",
+      "name_zh": "电影明暗",
+      "family": "photographic",
+      "visual_grammar": {
+        "composition": "单一人物或事件焦点，宽画幅感和清楚的前中后景。",
+        "palette": "深中性色，克制的冷暖对比。",
+        "material": "真实环境、空气颗粒、局部反光。",
+        "lighting": "强方向明暗与空气透视。",
+        "rendering": "叙事张力强但不夸张，不冒充真实新闻照片。"
+      },
+      "best_for_domains": ["dm-personal-profile", "dm-psychology-emotion", "dm-business-startup", "dm-travel-geography"],
+      "best_for_goals": ["g-click", "g-emote", "g-distinctive"],
+      "not_for": ["密集教程", "亲子健康建议", "清单或数据表"],
+      "prompt_fragment": "cinematic scene of {subject}, strong directional chiaroscuro, atmospheric depth, restrained cool-warm contrast, dramatic focal lighting, wide breathing space"
+    },
+    {
+      "id": "vs-poetic-surreal",
+      "name_zh": "诗性超现实",
+      "family": "conceptual",
+      "visual_grammar": {
+        "composition": "只使用一个清晰的不可能隐喻和少量辅助物件。",
+        "palette": "低饱和自然色或夜色，强调一个异常主体。",
+        "material": "现实物件与一种不可能的形态转换。",
+        "lighting": "梦境般但逻辑一致的自然光。",
+        "rendering": "安静、可解释、避免堆砌象征物。"
+      },
+      "best_for_domains": ["dm-psychology-emotion", "dm-books-culture", "dm-business-startup", "dm-content-ops"],
+      "best_for_goals": ["g-explain", "g-emote", "g-click"],
+      "not_for": ["事实证明", "操作步骤", "产品能力陈述", "医疗结论"],
+      "prompt_fragment": "poetic surreal metaphor for {subject}, one lucid impossible transformation, uncluttered environment, dreamlike natural light, restrained symbolic objects"
+    },
+    {
+      "id": "vs-botanical-system",
+      "name_zh": "植物系统",
+      "family": "conceptual",
+      "visual_grammar": {
+        "composition": "根系、叶脉或分枝形成层级与连接关系。",
+        "palette": "土绿、赭色、苔藓色和纸白。",
+        "material": "植物纤维、土壤和自然重复纹样。",
+        "lighting": "柔和自然光或标本式平光。",
+        "rendering": "有机系统隐喻，不暗示未经证实的疗效。"
+      },
+      "best_for_domains": ["dm-ecology-nature", "dm-health-wellness", "dm-psychology-emotion", "dm-science-pop"],
+      "best_for_goals": ["g-explain", "g-emote", "g-distinctive"],
+      "not_for": ["精确财经", "软件规格", "临床医学结论"],
+      "prompt_fragment": "organic botanical system representing {subject}, branching roots and leaf structures, layered natural patterns, earthy green and ochre palette"
+    },
+    {
+      "id": "vs-scientific-specimen",
+      "name_zh": "科学标本",
+      "family": "scientific",
+      "visual_grammar": {
+        "composition": "居中标本、剖面或显微结构，周围保持干净注释空间。",
+        "palette": "中性实验室背景与有限的结构功能色。",
+        "material": "标本表面、切层和显微纹理。",
+        "lighting": "博物馆或实验室式均匀光。",
+        "rendering": "精确、冷静；科学结构必须核实，标签后绘。"
+      },
+      "best_for_domains": ["dm-science-pop", "dm-health-wellness", "dm-ecology-nature", "dm-digital-product"],
+      "best_for_goals": ["g-explain", "g-teach", "g-trust"],
+      "not_for": ["轻生活氛围", "抒情人物", "未经核实的人体医学图"],
+      "prompt_fragment": "scientific specimen presentation of {subject}, centered isolated form, neutral laboratory lighting, sectional layers, microscopy-like detail, museum precision"
+    },
+    {
+      "id": "vs-pixel-diorama",
+      "name_zh": "像素微场景",
+      "family": "constructed-3d",
+      "visual_grammar": {
+        "composition": "俯视或等距的小型模块世界，轮廓与路径清楚。",
+        "palette": "有限像素色板，按功能区分颜色。",
+        "material": "清晰像素块与低复杂度表面。",
+        "lighting": "像素化统一光源。",
+        "rendering": "轻快、有游戏系统感，不制造假 UI。"
+      },
+      "best_for_domains": ["dm-ai-software", "dm-education-learning", "dm-content-ops"],
+      "best_for_goals": ["g-click", "g-teach", "g-explain"],
+      "not_for": ["奢华产品", "医疗", "写实人像", "财经证据"],
+      "prompt_fragment": "crisp pixel-art diorama of {subject}, limited color palette, isometric miniature environment, readable silhouettes, orderly modular scene"
+    },
+    {
+      "id": "vs-fashion-colorblock",
+      "name_zh": "时装色块",
+      "family": "photographic",
+      "visual_grammar": {
+        "composition": "服装廓形或抽象布料偏轴构图，与大型纯色色块互动。",
+        "palette": "两至三种大胆色块或黑白加单一亮色。",
+        "material": "布料、皮革、妆面质感和干净背景。",
+        "lighting": "硬闪或精确洁净棚灯。",
+        "rendering": "自信、锋利、编辑感；不生成品牌包装文字。"
+      },
+      "best_for_domains": ["dm-fashion-beauty", "dm-design-photography", "dm-personal-profile"],
+      "best_for_goals": ["g-click", "g-sell", "g-distinctive"],
+      "not_for": ["数据", "历史", "操作教程", "严肃科普"],
+      "prompt_fragment": "fashion editorial composition of {subject}, sculptural fabric and silhouette, controlled flash, bold color-block backdrop, off-center confident framing"
+    },
+    {
+      "id": "vs-culinary-natural",
+      "name_zh": "食味自然光",
+      "family": "photographic",
+      "visual_grammar": {
+        "composition": "俯拍或四十五度桌面视角，食材与器皿形成明确焦点。",
+        "palette": "食材本色、木色、陶器色，克制饱和度。",
+        "material": "真实食材、蒸汽、陶器、亚麻和自然桌面。",
+        "lighting": "柔和窗光与真实食物高光。",
+        "rendering": "诚实、可食、生活化；不能冒充用户实做结果。"
+      },
+      "best_for_domains": ["dm-food-cooking", "dm-travel-geography", "dm-home-lifestyle"],
+      "best_for_goals": ["g-click", "g-sell", "g-emote"],
+      "not_for": ["软件", "财经", "抽象数据", "未经验证的配方效果"],
+      "prompt_fragment": "authentic culinary scene of {subject}, soft window light, honest ingredient texture, natural tabletop, overhead or 45-degree composition, appetizing restrained color"
+    }
+  ],
+  "domains": [
+    {
+      "id": "dm-ai-software",
+      "name_zh": "AI 与软件教程",
+      "primary_styles": ["vs-technical-blueprint", "vs-isometric-modular"],
+      "secondary_styles": ["vs-swiss-geometry", "vs-pixel-diorama"],
+      "recommended_scenes": ["sc-cover-method-map", "sc-tutorial-spatial-flow", "sc-tutorial-error-recovery", "sc-data-network-metaphor"],
+      "constraints": ["真实界面必须使用真实截图", "禁止机器人、发光大脑、电路人脸和泛用紫蓝光球"]
+    },
+    {
+      "id": "dm-content-ops",
+      "name_zh": "自媒体与内容运营",
+      "primary_styles": ["vs-editorial-cutout", "vs-notebook-sketch"],
+      "secondary_styles": ["vs-swiss-geometry", "vs-isometric-modular", "vs-archive-newsprint"],
+      "recommended_scenes": ["sc-cover-toolkit", "sc-tutorial-workbench", "sc-list-flatlay", "sc-list-route"],
+      "constraints": ["优先编辑台、素材流、选题池等主题专属物件", "不得生成假社交媒体界面"]
+    },
+    {
+      "id": "dm-career-work",
+      "name_zh": "职场与效率",
+      "primary_styles": ["vs-architectural-minimal", "vs-sunlit-humanist"],
+      "secondary_styles": ["vs-notebook-sketch", "vs-observational-documentary", "vs-isometric-modular"],
+      "recommended_scenes": ["sc-cover-conflict", "sc-tutorial-single-action", "sc-tutorial-workbench", "sc-case-state-diptych"],
+      "constraints": ["避免闹钟、火箭和成排勾号", "职场人物不得假装真实案例对象"]
+    },
+    {
+      "id": "dm-business-startup",
+      "name_zh": "商业与创业",
+      "primary_styles": ["vs-architectural-minimal", "vs-editorial-cutout"],
+      "secondary_styles": ["vs-swiss-geometry", "vs-cinematic-chiaroscuro", "vs-poetic-surreal"],
+      "recommended_scenes": ["sc-cover-conflict", "sc-cover-method-map", "sc-case-proof-stage", "sc-data-layers-metaphor"],
+      "constraints": ["禁止握手、西装人、火箭式增长和山顶插旗", "商业结果必须由真实案例或数据支持"]
+    },
+    {
+      "id": "dm-finance-economy",
+      "name_zh": "财经与商业分析",
+      "primary_styles": ["vs-swiss-geometry", "vs-architectural-minimal"],
+      "secondary_styles": ["vs-archive-newsprint", "vs-editorial-cutout"],
+      "recommended_scenes": ["sc-case-proof-stage", "sc-data-layers-metaphor", "sc-data-scale-metaphor", "sc-cover-conflict"],
+      "constraints": ["图表只能从真实结构化数据绘制", "禁止金币雨和虚假上涨箭头"]
+    },
+    {
+      "id": "dm-science-pop",
+      "name_zh": "科普与科学",
+      "primary_styles": ["vs-scientific-specimen", "vs-technical-blueprint"],
+      "secondary_styles": ["vs-material-macro", "vs-botanical-system", "vs-exploded-engineering"],
+      "recommended_scenes": ["sc-tutorial-detail-callout", "sc-product-exploded", "sc-data-layers-metaphor", "sc-data-scale-metaphor"],
+      "constraints": ["结构、比例和结论必须核实", "模型生成的示意图不得充当科学证据"]
+    },
+    {
+      "id": "dm-health-wellness",
+      "name_zh": "健康与生活方式",
+      "primary_styles": ["vs-sunlit-humanist", "vs-scientific-specimen"],
+      "secondary_styles": ["vs-botanical-system", "vs-observational-documentary"],
+      "recommended_scenes": ["sc-tutorial-single-action", "sc-tutorial-detail-callout", "sc-story-quiet-close", "sc-data-layers-metaphor"],
+      "constraints": ["生成图只作为说明而非诊断或疗效证据", "人体结构和医疗行为必须专业核验"]
+    },
+    {
+      "id": "dm-education-learning",
+      "name_zh": "教育与学习方法",
+      "primary_styles": ["vs-notebook-sketch", "vs-paper-diorama"],
+      "secondary_styles": ["vs-clay-miniature", "vs-risograph-grain", "vs-isometric-modular"],
+      "recommended_scenes": ["sc-cover-method-map", "sc-tutorial-single-action", "sc-list-compartments", "sc-list-route"],
+      "constraints": ["公式、题目、数字与步骤文字全部确定性绘制", "儿童内容不以幼稚化替代清晰度"]
+    },
+    {
+      "id": "dm-parenting-family",
+      "name_zh": "亲子与家庭",
+      "primary_styles": ["vs-sunlit-humanist", "vs-clay-miniature"],
+      "secondary_styles": ["vs-paper-diorama", "vs-observational-documentary"],
+      "recommended_scenes": ["sc-tutorial-workbench", "sc-story-establishing", "sc-story-quiet-close", "sc-list-compartments"],
+      "constraints": ["未成年人肖像必须有授权", "避免恐吓式育儿焦虑和重大风险的可爱化"]
+    },
+    {
+      "id": "dm-psychology-emotion",
+      "name_zh": "心理与情绪",
+      "primary_styles": ["vs-poetic-surreal", "vs-contemporary-ink"],
+      "secondary_styles": ["vs-sunlit-humanist", "vs-cinematic-chiaroscuro", "vs-botanical-system"],
+      "recommended_scenes": ["sc-cover-conflict", "sc-story-threshold", "sc-story-symbolic-still", "sc-story-quiet-close"],
+      "constraints": ["视觉隐喻不得冒充医学判断", "避免左右分裂人脸、通用灯泡等陈词滥调"]
+    },
+    {
+      "id": "dm-books-culture",
+      "name_zh": "读书与文化",
+      "primary_styles": ["vs-contemporary-ink", "vs-risograph-grain"],
+      "secondary_styles": ["vs-archive-newsprint", "vs-editorial-cutout", "vs-relief-print"],
+      "recommended_scenes": ["sc-cover-toolkit", "sc-story-symbolic-still", "sc-case-archive-layer", "sc-story-quiet-close"],
+      "constraints": ["不得生成伪书封、伪引文和伪作者肖像", "引用与书目信息必须确定性排版"]
+    },
+    {
+      "id": "dm-history-humanities",
+      "name_zh": "历史与人文",
+      "primary_styles": ["vs-archive-newsprint", "vs-relief-print"],
+      "secondary_styles": ["vs-paper-diorama", "vs-observational-documentary", "vs-contemporary-ink"],
+      "recommended_scenes": ["sc-case-archive-layer", "sc-story-establishing", "sc-story-threshold", "sc-case-proof-stage"],
+      "constraints": ["生成档案仅作气氛层，不能冒充真实史料", "年代、服饰、地理和人物身份必须核实"]
+    },
+    {
+      "id": "dm-travel-geography",
+      "name_zh": "旅行与地理",
+      "primary_styles": ["vs-observational-documentary", "vs-cinematic-chiaroscuro"],
+      "secondary_styles": ["vs-archive-newsprint", "vs-paper-diorama", "vs-culinary-natural"],
+      "recommended_scenes": ["sc-cover-context-portrait", "sc-story-establishing", "sc-story-threshold", "sc-case-archive-layer"],
+      "constraints": ["地标、民俗和人物身份必须核实", "避免护照、飞机和地球仪的通用素材堆"]
+    },
+    {
+      "id": "dm-food-cooking",
+      "name_zh": "美食与烹饪",
+      "primary_styles": ["vs-culinary-natural", "vs-material-macro"],
+      "secondary_styles": ["vs-risograph-grain", "vs-observational-documentary", "vs-studio-sculptural"],
+      "recommended_scenes": ["sc-cover-toolkit", "sc-tutorial-workbench", "sc-product-material", "sc-list-flatlay"],
+      "constraints": ["生成成品不能冒充作者实做结果", "配方、重量、时间和温度必须确定性排版"]
+    },
+    {
+      "id": "dm-home-lifestyle",
+      "name_zh": "家居与生活美学",
+      "primary_styles": ["vs-architectural-minimal", "vs-sunlit-humanist"],
+      "secondary_styles": ["vs-studio-sculptural", "vs-material-macro", "vs-culinary-natural"],
+      "recommended_scenes": ["sc-cover-transformation", "sc-product-in-use", "sc-product-material", "sc-case-state-diptych"],
+      "constraints": ["实际户型、尺寸和商品细节使用真实资料", "生成空间只可标注为概念示意"]
+    },
+    {
+      "id": "dm-fashion-beauty",
+      "name_zh": "时尚与美妆",
+      "primary_styles": ["vs-fashion-colorblock", "vs-studio-sculptural"],
+      "secondary_styles": ["vs-material-macro", "vs-editorial-cutout"],
+      "recommended_scenes": ["sc-product-hero", "sc-product-material", "sc-product-in-use", "sc-cover-context-portrait"],
+      "constraints": ["不得伪造上脸效果、包装文字和品牌标识", "真实商品轮廓以用户或官方资料为准"]
+    },
+    {
+      "id": "dm-design-photography",
+      "name_zh": "设计与摄影",
+      "primary_styles": ["vs-swiss-geometry", "vs-editorial-cutout"],
+      "secondary_styles": ["vs-cinematic-chiaroscuro", "vs-architectural-minimal", "vs-fashion-colorblock"],
+      "recommended_scenes": ["sc-cover-toolkit", "sc-tutorial-detail-callout", "sc-case-state-diptych", "sc-case-proof-stage"],
+      "constraints": ["禁止模仿在世艺术家的独特个人风格", "作品案例和参数必须可核查"]
+    },
+    {
+      "id": "dm-digital-product",
+      "name_zh": "数码与产品评测",
+      "primary_styles": ["vs-studio-sculptural", "vs-exploded-engineering"],
+      "secondary_styles": ["vs-material-macro", "vs-isometric-modular", "vs-technical-blueprint"],
+      "recommended_scenes": ["sc-product-hero", "sc-product-exploded", "sc-product-in-use", "sc-product-material"],
+      "constraints": ["真机外观、接口和参数必须来自实拍或官方资料", "禁止让模型生成伪产品 UI 和伪规格"]
+    },
+    {
+      "id": "dm-personal-profile",
+      "name_zh": "人物与个人成长",
+      "primary_styles": ["vs-observational-documentary", "vs-cinematic-chiaroscuro"],
+      "secondary_styles": ["vs-archive-newsprint", "vs-sunlit-humanist", "vs-fashion-colorblock"],
+      "recommended_scenes": ["sc-cover-context-portrait", "sc-case-context-person", "sc-story-threshold", "sc-story-quiet-close"],
+      "constraints": ["不得把生成肖像冒充真实人物照片", "身份、经历和引语必须有来源"]
+    },
+    {
+      "id": "dm-ecology-nature",
+      "name_zh": "环保与自然",
+      "primary_styles": ["vs-botanical-system", "vs-scientific-specimen"],
+      "secondary_styles": ["vs-paper-diorama", "vs-risograph-grain", "vs-relief-print"],
+      "recommended_scenes": ["sc-data-network-metaphor", "sc-data-layers-metaphor", "sc-story-establishing", "sc-tutorial-detail-callout"],
+      "constraints": ["生态数据与物种特征必须核实", "避免把自然素材浪漫化为未经支持的因果结论"]
+    },
+    {
+      "id": "dm-pets",
+      "name_zh": "宠物萌宠",
+      "primary_styles": ["vs-sunlit-humanist", "vs-clay-miniature", "vs-paper-diorama"],
+      "secondary_styles": ["vs-material-macro"],
+      "recommended_scenes": ["sc-quote-atmosphere-type", "sc-quote-minimal-type", "sc-tutorial-single-action", "sc-list-flatlay", "sc-story-quiet-close"],
+      "constraints": ["真实用户宠物照片需获授权，禁止生成冒充用户真实宠物的图像", "禁止让动物摆出解剖学不合理或痛苦暗示的姿势"]
+    },
+    {
+      "id": "dm-auto",
+      "name_zh": "汽车",
+      "primary_styles": ["vs-studio-sculptural", "vs-architectural-minimal"],
+      "secondary_styles": ["vs-material-macro", "vs-technical-blueprint"],
+      "recommended_scenes": ["sc-quote-atmosphere-type", "sc-product-hero", "sc-product-material", "sc-data-scale-metaphor"],
+      "constraints": ["真实车型外观、参数、实拍需使用真实素材，生成图仅用于氛围背景或原创概念车", "禁止编造未经验证的性能或安全数据"]
+    },
+    {
+      "id": "dm-gaming-esports",
+      "name_zh": "游戏电竞",
+      "primary_styles": ["vs-pixel-diorama", "vs-isometric-modular"],
+      "secondary_styles": ["vs-cinematic-chiaroscuro", "vs-swiss-geometry"],
+      "recommended_scenes": ["sc-quote-minimal-type", "sc-cover-conflict", "sc-list-route", "sc-data-network-metaphor"],
+      "constraints": ["禁止复刻受版权保护的真实游戏角色、场景或界面截图", "真实赛事成绩需使用真实数据来源"]
+    },
+    {
+      "id": "dm-sports-fitness",
+      "name_zh": "运动健身",
+      "primary_styles": ["vs-cinematic-chiaroscuro", "vs-studio-sculptural"],
+      "secondary_styles": ["vs-swiss-geometry", "vs-sunlit-humanist"],
+      "recommended_scenes": ["sc-quote-atmosphere-type", "sc-tutorial-single-action", "sc-case-state-diptych", "sc-list-route"],
+      "constraints": ["禁止编造未经验证的健身或减脂效果对比数据", "真人训练画面须为真实素材或明确标注示意"]
+    },
+    {
+      "id": "dm-entertainment-media",
+      "name_zh": "影视娱乐",
+      "primary_styles": ["vs-cinematic-chiaroscuro", "vs-poetic-surreal"],
+      "secondary_styles": ["vs-archive-newsprint", "vs-risograph-grain"],
+      "recommended_scenes": ["sc-quote-atmosphere-type", "sc-quote-minimal-type", "sc-story-symbolic-still", "sc-case-archive-layer"],
+      "constraints": ["禁止生成真实公众人物、演员或明星的肖像", "禁止冒充官方剧照、海报或物料"]
+    }
+  ],
+  "scenes": [
+    {
+      "id": "sc-cover-conflict",
+      "name_zh": "痛点冲突封面",
+      "category": "cover",
+      "purpose": "用一组清晰冲突表达读者当前问题或认知反差。",
+      "composition": "两股力量、阻碍物或秩序冲突，视觉焦点放在一侧并为标题留下大块净空。",
+      "generated_asset_role": "生成无字冲突隐喻或场景；不能暗示未经证明的结果。",
+      "recommended_styles": ["vs-editorial-cutout", "vs-cinematic-chiaroscuro", "vs-poetic-surreal"],
+      "deterministic_overlay": ["主标题", "强调词", "必要箭头或分界"],
+      "requires_real_evidence": false
+    },
+    {
+      "id": "sc-cover-method-map",
+      "name_zh": "方法路径封面",
+      "category": "cover",
+      "purpose": "承诺一条文章确实会交付的操作路径。",
+      "composition": "模块、工作台或从入口到出口的空间路径，避免把具体步骤写进素材。",
+      "generated_asset_role": "生成无字模块和空间基础层。",
+      "recommended_styles": ["vs-technical-blueprint", "vs-isometric-modular", "vs-swiss-geometry"],
+      "deterministic_overlay": ["标题", "步骤名", "路径线", "数字"],
+      "requires_real_evidence": false
+    },
+    {
+      "id": "sc-cover-transformation",
+      "name_zh": "改变结果封面",
+      "category": "cover",
+      "purpose": "展示从混乱到有序或从旧方法到新方法的概念变化。",
+      "composition": "同一主体或空间呈连续状态转变，保留对称或方向一致的比较基准。",
+      "generated_asset_role": "只生成概念变化；不能充当真实前后效果证据。",
+      "recommended_styles": ["vs-architectural-minimal", "vs-paper-diorama", "vs-poetic-surreal"],
+      "deterministic_overlay": ["前后标签", "结果说明", "证据引用"],
+      "requires_real_evidence": false
+    },
+    {
+      "id": "sc-cover-toolkit",
+      "name_zh": "清单工具包封面",
+      "category": "cover",
+      "purpose": "让资源包、工具集或要素清单在缩略图中一眼可辨。",
+      "composition": "三至七件主题物件有序平铺或棚拍，保留一个完整标题区。",
+      "generated_asset_role": "生成通用无标识物件；真实产品必须使用授权素材。",
+      "recommended_styles": ["vs-studio-sculptural", "vs-editorial-cutout", "vs-culinary-natural"],
+      "deterministic_overlay": ["数量", "名称", "标题", "角标"],
+      "requires_real_evidence": false
+    },
+    {
+      "id": "sc-cover-context-portrait",
+      "name_zh": "环境人物封面",
+      "category": "cover",
+      "purpose": "用人物与环境关系打开人物、经历或生活方式故事。",
+      "composition": "人物偏置，视线或动作朝向留白，环境提供身份或情境线索。",
+      "generated_asset_role": "仅在明确允许示意人物时生成；不得冒充真实主人公。",
+      "recommended_styles": ["vs-observational-documentary", "vs-cinematic-chiaroscuro", "vs-sunlit-humanist"],
+      "deterministic_overlay": ["人名", "身份", "引语", "示意声明"],
+      "requires_real_evidence": true
+    },
+    {
+      "id": "sc-tutorial-single-action",
+      "name_zh": "单步操作",
+      "category": "tutorial",
+      "purpose": "把一个动作或一个检查点放大成清晰教程卡。",
+      "composition": "一个动作或对象占据视觉中心，背景极简，四周留注释空间。",
+      "generated_asset_role": "可生成通用动作或概念物件；真实界面操作用截图。",
+      "recommended_styles": ["vs-notebook-sketch", "vs-studio-sculptural", "vs-clay-miniature"],
+      "deterministic_overlay": ["步骤号", "动作说明", "命令", "按钮位置"],
+      "requires_real_evidence": false
+    },
+    {
+      "id": "sc-tutorial-workbench",
+      "name_zh": "实操工作台",
+      "category": "tutorial",
+      "purpose": "表现人在真实桌面或工作环境完成一个明确动作。",
+      "composition": "手、工具和素材围绕单一任务组织，所有纸页与屏幕保持空白。",
+      "generated_asset_role": "生成生活化工作场景或无标识道具。",
+      "recommended_styles": ["vs-sunlit-humanist", "vs-observational-documentary", "vs-culinary-natural"],
+      "deterministic_overlay": ["屏幕内容", "注释", "步骤文字", "参数"],
+      "requires_real_evidence": false
+    },
+    {
+      "id": "sc-tutorial-spatial-flow",
+      "name_zh": "空间流程",
+      "category": "tutorial",
+      "purpose": "解释节点如何按顺序、分支或循环协作。",
+      "composition": "模块沿纵深、横向或环形路径排列，节点互不遮挡。",
+      "generated_asset_role": "生成无字模块和环境，不负责真实逻辑。",
+      "recommended_styles": ["vs-isometric-modular", "vs-technical-blueprint", "vs-paper-diorama"],
+      "deterministic_overlay": ["节点名", "箭头", "分支条件", "序号"],
+      "requires_real_evidence": false
+    },
+    {
+      "id": "sc-tutorial-error-recovery",
+      "name_zh": "错误与修复",
+      "category": "tutorial",
+      "purpose": "将症状、原因和修复动作组织成一张避坑卡。",
+      "composition": "一条路径受阻后转向，或一个破损组件被替换，保持三个区域清楚分离。",
+      "generated_asset_role": "生成无字错误隐喻，不生成报错信息或 UI。",
+      "recommended_styles": ["vs-editorial-cutout", "vs-technical-blueprint", "vs-poetic-surreal"],
+      "deterministic_overlay": ["报错原文", "原因", "修复步骤", "警示符号"],
+      "requires_real_evidence": false
+    },
+    {
+      "id": "sc-tutorial-detail-callout",
+      "name_zh": "局部细节注释",
+      "category": "tutorial",
+      "purpose": "解释结构、材质或一个容易忽略的细节。",
+      "composition": "主体微距或剖面居中，四周预留多个干净引线终点。",
+      "generated_asset_role": "可生成概念结构；真实产品、医学和科学结构必须有参考。",
+      "recommended_styles": ["vs-material-macro", "vs-scientific-specimen", "vs-exploded-engineering"],
+      "deterministic_overlay": ["引线", "尺寸", "标签", "参数"],
+      "requires_real_evidence": true
+    },
+    {
+      "id": "sc-case-context-person",
+      "name_zh": "案例人物与环境",
+      "category": "case",
+      "purpose": "建立案例人物所处的真实语境。",
+      "composition": "人物处在工作或生活环境，场所细节服务于叙事而不喧宾夺主。",
+      "generated_asset_role": "若无真实人物授权，只能生成明确标注的概念示意。",
+      "recommended_styles": ["vs-observational-documentary", "vs-sunlit-humanist", "vs-cinematic-chiaroscuro"],
+      "deterministic_overlay": ["身份", "时间", "地点", "示意声明"],
+      "requires_real_evidence": true
+    },
+    {
+      "id": "sc-case-state-diptych",
+      "name_zh": "双状态对照",
+      "category": "case",
+      "purpose": "在相同视觉基准下比较两个状态或方案。",
+      "composition": "同一主体形成左右或上下双联画，镜头、比例和背景尽量一致。",
+      "generated_asset_role": "只可表达概念状态，不能伪装成实测前后效果。",
+      "recommended_styles": ["vs-architectural-minimal", "vs-paper-diorama", "vs-editorial-cutout"],
+      "deterministic_overlay": ["状态名", "真实结果", "时间范围", "证据来源"],
+      "requires_real_evidence": true
+    },
+    {
+      "id": "sc-case-archive-layer",
+      "name_zh": "档案时间层",
+      "category": "case",
+      "purpose": "把案例材料、时间和变化组织为可追溯复盘。",
+      "composition": "空白资料页、物件和照片框形成清楚时间层次。",
+      "generated_asset_role": "只生成无字档案背景；真实材料后置。",
+      "recommended_styles": ["vs-archive-newsprint", "vs-notebook-sketch", "vs-editorial-cutout"],
+      "deterministic_overlay": ["真实照片", "日期", "引用", "来源"],
+      "requires_real_evidence": true
+    },
+    {
+      "id": "sc-case-proof-stage",
+      "name_zh": "证据展示台",
+      "category": "case",
+      "purpose": "为真实截图、实拍或图表提供干净且有层级的承载背景。",
+      "composition": "中性舞台或结构框位，提前给证据留出准确比例区域。",
+      "generated_asset_role": "只允许生成装饰背景，绝不生成证据内容。",
+      "recommended_styles": ["vs-architectural-minimal", "vs-studio-sculptural", "vs-swiss-geometry"],
+      "deterministic_overlay": ["真实截图", "实拍", "图表", "来源", "注释"],
+      "requires_real_evidence": true
+    },
+    {
+      "id": "sc-list-flatlay",
+      "name_zh": "工具平铺清单",
+      "category": "list",
+      "purpose": "将三至七个工具、材料或要素组织成可收藏清单。",
+      "composition": "物件俯视平铺，间距清楚，每件物体附近有标签区。",
+      "generated_asset_role": "生成无标识通用物件；真实工具使用授权图。",
+      "recommended_styles": ["vs-studio-sculptural", "vs-editorial-cutout", "vs-culinary-natural"],
+      "deterministic_overlay": ["编号", "名称", "勾选状态", "简短说明"],
+      "requires_real_evidence": false
+    },
+    {
+      "id": "sc-list-compartments",
+      "name_zh": "分格分类清单",
+      "category": "list",
+      "purpose": "把多个类别或阶段放进边界清楚的视觉容器。",
+      "composition": "抽屉、格子或盒体形成三至五个明确分区。",
+      "generated_asset_role": "生成无字分格基础层。",
+      "recommended_styles": ["vs-isometric-modular", "vs-clay-miniature", "vs-paper-diorama"],
+      "deterministic_overlay": ["分类名", "数量", "说明", "状态"],
+      "requires_real_evidence": false
+    },
+    {
+      "id": "sc-list-route",
+      "name_zh": "检查路径清单",
+      "category": "list",
+      "purpose": "将检查项或里程碑排列为一条可逐步完成的路线。",
+      "composition": "一条含三至七个停靠点的路线、阶梯或轨道。",
+      "generated_asset_role": "生成无字路线与节点外形。",
+      "recommended_styles": ["vs-technical-blueprint", "vs-notebook-sketch", "vs-pixel-diorama"],
+      "deterministic_overlay": ["站点编号", "连接线", "检查项", "完成状态"],
+      "requires_real_evidence": false
+    },
+    {
+      "id": "sc-story-establishing",
+      "name_zh": "故事开场环境",
+      "category": "story",
+      "purpose": "用环境交代故事的时间、地点或人物处境。",
+      "composition": "宽阔环境中人物较小，空间线索清楚并保留标题或旁白区。",
+      "generated_asset_role": "生成叙事气氛；若涉及真实事件必须明确为示意。",
+      "recommended_styles": ["vs-observational-documentary", "vs-cinematic-chiaroscuro", "vs-paper-diorama"],
+      "deterministic_overlay": ["时间", "地点", "背景说明", "示意声明"],
+      "requires_real_evidence": false
+    },
+    {
+      "id": "sc-story-threshold",
+      "name_zh": "故事转折门槛",
+      "category": "story",
+      "purpose": "用一个决定性动作或边界表现故事转折。",
+      "composition": "门、桥、边界、光线变化或一个明确动作形成视觉阈值。",
+      "generated_asset_role": "生成无字象征场景，事实转折仍来自文案和证据。",
+      "recommended_styles": ["vs-cinematic-chiaroscuro", "vs-poetic-surreal", "vs-relief-print"],
+      "deterministic_overlay": ["转折句", "时间", "事实说明"],
+      "requires_real_evidence": false
+    },
+    {
+      "id": "sc-story-symbolic-still",
+      "name_zh": "象征静物",
+      "category": "story",
+      "purpose": "用少量物件承载记忆、关系或情绪。",
+      "composition": "一至三件与主题直接相关的静物，单一光源，大面积呼吸留白。",
+      "generated_asset_role": "生成无字静物和氛围，避免象征物堆砌。",
+      "recommended_styles": ["vs-studio-sculptural", "vs-contemporary-ink", "vs-poetic-surreal"],
+      "deterministic_overlay": ["引语", "解释", "来源"],
+      "requires_real_evidence": false
+    },
+    {
+      "id": "sc-story-quiet-close",
+      "name_zh": "安静收束",
+      "category": "story",
+      "purpose": "在事件之后留出思考空间并承接最终行动。",
+      "composition": "安静空间、离开或完成后的痕迹，大面积留白。",
+      "generated_asset_role": "生成无字收束场景。",
+      "recommended_styles": ["vs-sunlit-humanist", "vs-contemporary-ink", "vs-observational-documentary"],
+      "deterministic_overlay": ["结论", "行动召唤", "互动问题"],
+      "requires_real_evidence": false
+    },
+    {
+      "id": "sc-product-hero",
+      "name_zh": "产品主视觉",
+      "category": "product",
+      "purpose": "清楚展示一个产品或主题物件的完整形态。",
+      "composition": "单品居中或偏轴，轮廓完整，背景与产品清楚分离。",
+      "generated_asset_role": "概念产品可生成；真实商品必须依据参考图并人工核对。",
+      "recommended_styles": ["vs-studio-sculptural", "vs-architectural-minimal", "vs-fashion-colorblock"],
+      "deterministic_overlay": ["品牌", "型号", "卖点", "价格", "来源"],
+      "requires_real_evidence": true
+    },
+    {
+      "id": "sc-product-exploded",
+      "name_zh": "产品结构拆解",
+      "category": "product",
+      "purpose": "解释部件、层次或装配关系。",
+      "composition": "部件沿中轴有序分离，透视与比例保持一致。",
+      "generated_asset_role": "仅在有可靠结构参考时生成基础视觉。",
+      "recommended_styles": ["vs-exploded-engineering", "vs-technical-blueprint", "vs-scientific-specimen"],
+      "deterministic_overlay": ["部件名", "参数", "引线", "尺寸"],
+      "requires_real_evidence": true
+    },
+    {
+      "id": "sc-product-in-use",
+      "name_zh": "产品使用场景",
+      "category": "product",
+      "purpose": "让读者理解产品在何时、何地、由谁完成什么动作。",
+      "composition": "人与产品发生一个明确动作，产品外形和关键接触点可见。",
+      "generated_asset_role": "可生成概念使用场景；真实效果和真实商品须有证据。",
+      "recommended_styles": ["vs-sunlit-humanist", "vs-observational-documentary", "vs-culinary-natural"],
+      "deterministic_overlay": ["动作说明", "真实效果", "参数", "免责声明"],
+      "requires_real_evidence": true
+    },
+    {
+      "id": "sc-product-material",
+      "name_zh": "产品材质工艺",
+      "category": "product",
+      "purpose": "放大表面、接缝、工艺或质感。",
+      "composition": "极近景表现一个材质细节，保留引线与标尺区域。",
+      "generated_asset_role": "无真实参考时只能表现通用材质，不得冒充商品实拍。",
+      "recommended_styles": ["vs-material-macro", "vs-scientific-specimen", "vs-studio-sculptural"],
+      "deterministic_overlay": ["材质名", "规格", "标尺", "工艺说明"],
+      "requires_real_evidence": true
+    },
+    {
+      "id": "sc-data-network-metaphor",
+      "name_zh": "网络流动隐喻",
+      "category": "data-concept",
+      "purpose": "解释节点、支流、依赖或传播关系，而不表达虚构数值。",
+      "composition": "节点、支流或连接体形成清楚方向，留出后绘连接线空间。",
+      "generated_asset_role": "生成抽象结构与材质，不生成真实图表或数据。",
+      "recommended_styles": ["vs-technical-blueprint", "vs-isometric-modular", "vs-botanical-system"],
+      "deterministic_overlay": ["节点名", "连接线", "图例", "真实数据"],
+      "requires_real_evidence": false
+    },
+    {
+      "id": "sc-data-layers-metaphor",
+      "name_zh": "分层构成隐喻",
+      "category": "data-concept",
+      "purpose": "解释一个整体由哪些层级、部件或阶段组成。",
+      "composition": "地层、堆叠模块或切面形成清楚层级，层间不重叠。",
+      "generated_asset_role": "生成无字层级基础层，不表达比例。",
+      "recommended_styles": ["vs-exploded-engineering", "vs-scientific-specimen", "vs-paper-diorama"],
+      "deterministic_overlay": ["层名", "比例", "百分比", "来源"],
+      "requires_real_evidence": false
+    },
+    {
+      "id": "sc-data-scale-metaphor",
+      "name_zh": "规模差异隐喻",
+      "category": "data-concept",
+      "purpose": "用密度、体量或重复单元辅助理解数量级差异。",
+      "composition": "重复单元或空间体量按同一基准变化，不使用可被误读为精确值的数量。",
+      "generated_asset_role": "只生成非定量的规模背景。",
+      "recommended_styles": ["vs-swiss-geometry", "vs-architectural-minimal", "vs-pixel-diorama"],
+      "deterministic_overlay": ["数值", "坐标轴", "单位", "结论", "来源"],
+      "requires_real_evidence": true
+    },
+    {
+      "id": "sc-quote-atmosphere-type",
+      "name_zh": "氛围金句卡",
+      "category": "quote",
+      "purpose": "用一张情绪饱满的背景承托一句可被截图分享的金句，留出足够净空排大字。",
+      "composition": "全出血氛围照片或插画，主体克制，下三分之一或居中区域保持大面积干净负空间供大字排版。",
+      "generated_asset_role": "生成无字氛围背景；情绪服务于文字而不喧宾夺主。",
+      "recommended_styles": ["vs-sunlit-humanist", "vs-cinematic-chiaroscuro", "vs-poetic-surreal", "vs-contemporary-ink"],
+      "deterministic_overlay": ["金句正文", "署名或来源（可选）", "强调词或下划线（可选）"],
+      "requires_real_evidence": false
+    },
+    {
+      "id": "sc-quote-minimal-type",
+      "name_zh": "极简排版金句卡",
+      "category": "quote",
+      "purpose": "让排版本身成为构图，用近乎留白的背景衬托金句的节奏与重量。",
+      "composition": "近乎纯色或轻微肌理的背景，至多一个小型装饰物件或分割线，其余空间完全留给文字。",
+      "generated_asset_role": "生成克制的纹理或色底；不承担叙事功能。",
+      "recommended_styles": ["vs-swiss-geometry", "vs-notebook-sketch", "vs-risograph-grain", "vs-archive-newsprint"],
+      "deterministic_overlay": ["金句正文", "署名或来源（可选）", "强调词或下划线（可选）"],
+      "requires_real_evidence": false
+    }
+  ],
+  "global_negative_prompt": "text, words, letters, alphabet, Chinese characters, numerals, numbers, captions, typography, labels, logos, brand marks, trademarks, watermarks, signatures, QR codes, barcodes, legible signage, readable documents, readable screens, readable user interfaces, fake dashboards, fake charts, fake data, fake social-media UI, malformed anatomy, malformed hands, extra fingers, duplicated limbs, duplicated objects, accidental cropping of the focal subject, low resolution, compression artifacts, oversharpening, generic purple-blue AI gradient, glowing brain, humanoid robot, circuit-board face"
+}

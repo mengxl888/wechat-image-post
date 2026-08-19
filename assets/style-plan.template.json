@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "domain_id": "",
+  "goal_id": "g-teach",
+  "audience": "",
+  "primary_style_id": "",
+  "secondary_style_id": "",
+  "rationale": "",
+  "render_strategy": "mixed",
+  "page_scenes": [
+    {
+      "page_ref": "cover",
+      "scene_id": "sc-cover-method-map",
+      "asset_id": "A01"
+    },
+    {
+      "page_ref": "01",
+      "scene_id": "sc-tutorial-spatial-flow",
+      "asset_id": ""
+    }
+  ],
+  "novelty": {
+    "recent_style_ids": [],
+    "forbidden_cliches": [],
+    "freshness_move": ""
+  }
+}

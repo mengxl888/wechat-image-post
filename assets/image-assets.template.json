@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "provider_skill": "wechat-image-post",
+  "provider_engine": "qianflow-imagegen",
+  "assets": [
+    {
+      "id": "A01",
+      "evidence_class": "explanatory-metaphor",
+      "operation": "generate",
+      "reference_images": [],
+      "status": "planned",
+      "page_refs": ["cover"],
+      "purpose": "Textless hero illustration with crop-safe negative space",
+      "prompt_file": "_work/generated-assets/prompts/A01.txt",
+      "run_directory": "_work/generated-assets/runs/A01",
+      "accepted_file": "",
+      "provider": "QianFlow",
+      "model": "",
+      "size": "1536x1024",
+      "quality": "standard",
+      "n": 1,
+      "forbidden": [
+        "words or letters",
+        "logo or watermark",
+        "fabricated product UI",
+        "private data"
+      ],
+      "composition": "Describe subject placement, negative space, lighting, palette, crop, and layer role.",
+      "prompt_sha256": "",
+      "request_sha256": "",
+      "task_id": "",
+      "created_at": "",
+      "result_manifest": "",
+      "candidate_files": [],
+      "accepted_sha256": "",
+      "human_review": "pending",
+      "provenance": "ai-generated",
+      "rights_note": "Provider terms and retention were not established by the supplied API document.",
+      "source_or_recipe": "QianFlow live result; fallback must name its deterministic recipe, license source, or user permission.",
+      "fallback": "Describe a deterministic, licensed, or user-provided raster fallback.",
+      "fallback_file": "_work/fallback-assets/A01.png",
+      "fallback_width": 0,
+      "fallback_height": 0,
+      "fallback_sha256": ""
+    }
+  ]
+}

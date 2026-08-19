@@ -1,0 +1,42 @@
+{
+  "_readme": [
+    "这是自定义风格库模板，用于 `python scripts/style_router.py <command> --extra-library <this-file>`。",
+    "只有 goals / styles / domains / scenes 四个数组会被合并进内置的 assets/visual-library.json，合并后会用同一套规则重新校验，因此字段格式必须和内置条目完全一致。",
+    "最常见的用法：只新增一两个 styles，通过 best_for_domains 挂到内置领域上即可复用；不需要每次都新建 domain。",
+    "ID 规则：goals 用 g- 前缀，styles 用 vs- 前缀，domains 用 dm- 前缀，scenes 用 sc- 前缀，只能小写字母、数字、连字符。",
+    "自定义 ID 不能和内置库撞名（建议都带 -custom- 或你自己的前缀，例如 vs-custom-xxx），否则会被拒绝。",
+    "这个文件里的示例条目可以直接使用，也可以删掉换成你自己的风格；本字段（_readme）会被路由器忽略，可以留着当说明，也可以删掉。"
+  ],
+  "styles": [
+    {
+      "id": "vs-custom-film-diary",
+      "name_zh": "胶片日记风",
+      "family": "photographic",
+      "visual_grammar": {
+        "composition": "生活切片式取景，留白随性但不杂乱，主体偏离几何中心，模拟随手一拍的日记感。",
+        "palette": "偏暖的低饱和色调，轻微掉色，米黄/浅褐/雾蓝为主，不用高饱和撞色。",
+        "material": "可见胶片颗粒、轻微暗角、偶尔的漏光效果，纸质相册质感。",
+        "lighting": "自然光为主，侧逆光或窗边柔光，避免生硬的影棚布光。",
+        "rendering": "接近真实胶片摄影而非插画，边缘不过分锐利，保留自然的噪点。"
+      },
+      "best_for_domains": [
+        "dm-home-lifestyle",
+        "dm-travel-geography",
+        "dm-food-cooking",
+        "dm-personal-profile"
+      ],
+      "best_for_goals": [
+        "g-emote",
+        "g-save"
+      ],
+      "not_for": [
+        "需要精确产品细节的场景",
+        "医疗或法律证明",
+        "信息密度很高的教程步骤图"
+      ],
+      "prompt_fragment": "warm nostalgic film-photography diary shot of {subject}, faded low-saturation tones, visible film grain, soft natural window light, slight vignette, candid off-center framing, analog photo-album feel"
+    }
+  ],
+  "domains": [],
+  "scenes": []
+}
